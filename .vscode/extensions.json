@@ -1,0 +1,8 @@
+{
+  "recommend": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "framer.framer"
+  ]
+}
