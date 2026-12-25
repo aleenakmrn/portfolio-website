@@ -1,12 +1,16 @@
 import Link from 'next/link';
 
-const navItems = [
-  { label: 'Work', href: '/work' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '#contact' },
-];
+export default function EditorialNavbar({
+  contactHref = '/#contact',
+}: {
+  contactHref?: string;
+}) {
+  const navItems = [
+    { label: 'Work', href: '/work' },
+    { label: 'About', href: '/about' },
+    { label: 'Contact', href: contactHref },
+  ];
 
-export default function EditorialNavbar() {
   return (
     <header className="editorial-container editorial-header">
       <Link className="editorial-brand" href="/" aria-label="Aleena Kamran, home">

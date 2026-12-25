@@ -1,36 +1,12 @@
-'use client';
-
-import Image from 'next/image';
 import Link from 'next/link';
 import EditorialNavbar from '@/components/EditorialNavbar';
 import EditorialProjectCard from '@/components/EditorialProjectCard';
 import EditorialReveal from '@/components/EditorialReveal';
 import EditorialFooter from '@/components/EditorialFooter';
-import blankImage from '../images/Desktop Computer Mockup.png';
-import otterWiseImage from '../images/Romance Scam Awareness App.png';
-
-const projects = [
-  {
-    number: '01',
-    title: 'BLANK',
-    subtitle: 'Executive dysfunction support',
-    description: 'Chrome extension reducing cognitive load for neurodivergent students.',
-    image: blankImage,
-    imageAlt: 'BLANK project interface displayed on a desktop mockup',
-    tags: ['Accessibility', 'Product design', 'Research'],
-    href: '/case-studies/blank',
-  },
-  {
-    number: '02',
-    title: 'Otter Wise',
-    subtitle: 'Romance scam prevention',
-    description: 'Educational platform empowering adults to recognize and avoid romance scams.',
-    image: otterWiseImage,
-    imageAlt: 'Otter Wise romance scam awareness app interface',
-    tags: ['Education', 'Safety', 'Community'],
-    href: '/case-studies/otter-wise',
-  },
-];
+import InteractiveHeroMedia from '@/components/editorial/InteractiveHeroMedia';
+import Magnetic from '@/components/editorial/Magnetic';
+import SpotlightPanel from '@/components/editorial/SpotlightPanel';
+import { projects } from '@/lib/projects';
 
 const interests = [
   'Designing for accessibility',
@@ -40,13 +16,15 @@ const interests = [
   'Systems thinker',
   'Motion design obsessed',
   'Loves experimental UI',
-  'Built 2 case studies',
+  'Built 4 case studies',
 ];
+
+const featuredProject = projects[0];
 
 export default function EditorialHomepage() {
   return (
     <main className="editorial-page">
-      <EditorialNavbar />
+      <EditorialNavbar contactHref="#contact" />
 
       <section className="editorial-hero editorial-container" aria-labelledby="hero-title">
         <EditorialReveal className="editorial-hero-copy">
@@ -59,17 +37,21 @@ export default function EditorialHomepage() {
             and creating products that truly serve their users. I blend research, strategy,
             and experimental design to build interfaces that feel both beautiful and intentional.
           </p>
-          <Link className="editorial-button editorial-button-dark" href="#work">
-            Selected work <span aria-hidden="true">↘</span>
-          </Link>
+          <Magnetic>
+            <Link className="editorial-button editorial-button-dark" href="#work">
+              Selected work <span aria-hidden="true">↘</span>
+            </Link>
+          </Magnetic>
         </EditorialReveal>
 
         <EditorialReveal className="editorial-hero-image" delay={0.12}>
-          <Image
-            src={blankImage}
-            alt="BLANK project mockup from Aleena’s portfolio"
-            priority
-            sizes="(max-width: 760px) 100vw, 48vw"
+          <InteractiveHeroMedia
+            image={featuredProject.cover}
+            alt={featuredProject.coverAlt}
+            href={`/case-studies/${featuredProject.slug}`}
+            label={`Featured · Case study ${featuredProject.number}`}
+            caption="BLANK — making the first step obvious"
+            objectPosition={featuredProject.coverPosition}
           />
         </EditorialReveal>
       </section>
@@ -89,7 +71,7 @@ export default function EditorialHomepage() {
 
         <div className="editorial-project-list">
           {projects.map((project, index) => (
-            <EditorialProjectCard key={project.number} project={project} index={index} />
+            <EditorialProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>
       </section>
@@ -128,29 +110,35 @@ export default function EditorialHomepage() {
       </section>
 
       <section className="editorial-contact editorial-container" id="contact" aria-labelledby="contact-title">
-        <EditorialReveal className="editorial-contact-inner">
-          <div>
-            <p className="editorial-kicker">Have a good one in mind?</p>
+        <EditorialReveal>
+          <SpotlightPanel className="editorial-contact-panel">
+            <p className="editorial-kicker editorial-kicker-light">Have a good one in mind?</p>
             <h2 className="editorial-display editorial-section-title" id="contact-title">
-              Let&apos;s create something meaningful.
+              Let&apos;s create something <span>meaningful.</span>
             </h2>
-            <p className="editorial-intro editorial-contact-copy">
-              Interested in working together or just want to chat about design? I&apos;d love to connect.
-            </p>
-          </div>
-          <div className="editorial-contact-links">
-            <a className="editorial-button editorial-button-dark" href="mailto:hello@aleenakamran.com">
-              Get in touch <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              className="editorial-button editorial-button-outline"
-              href="https://www.linkedin.com/in/aleena-kamran-2476b2261/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+            <div className="editorial-contact-row">
+              <p className="editorial-intro editorial-contact-copy">
+                Interested in working together or just want to chat about design? I&apos;d love to connect.
+              </p>
+              <div className="editorial-contact-links">
+                <Magnetic>
+                  <a className="editorial-button editorial-button-paper" href="mailto:hello@aleenakamran.com">
+                    Get in touch <span aria-hidden="true">↗</span>
+                  </a>
+                </Magnetic>
+                <Magnetic>
+                  <a
+                    className="editorial-button editorial-button-ghost"
+                    href="https://www.linkedin.com/in/aleena-kamran-2476b2261/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn <span aria-hidden="true">↗</span>
+                  </a>
+                </Magnetic>
+              </div>
+            </div>
+          </SpotlightPanel>
         </EditorialReveal>
       </section>
 

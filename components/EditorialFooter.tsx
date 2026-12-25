@@ -1,18 +1,23 @@
 import Link from 'next/link';
-import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 
 const navigation = [
   { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
-  { label: 'BLANK case study', href: '/case-studies/blank' },
-  { label: 'Otter Wise case study', href: '/case-studies/otter-wise' },
+  { label: 'BLANK', href: '/case-studies/blank' },
+  { label: 'Otter Wise', href: '/case-studies/otter-wise' },
+  { label: 'Halden', href: '/case-studies/halden' },
+  { label: 'Kerb', href: '/case-studies/kerb' },
 ];
 
 const socialLinks = [
   { label: 'Email', href: 'mailto:hello@aleenakamran.com', icon: Mail },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/aleenakamran', icon: Linkedin },
-  { label: 'GitHub', href: 'https://github.com/aleenakamran', icon: Github },
-  { label: 'Twitter', href: 'https://twitter.com/aleenakamran', icon: Twitter },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/aleena-kamran-2476b2261/',
+    icon: Linkedin,
+  },
+  { label: 'GitHub', href: 'https://github.com/aleenakmrn', icon: Github },
 ];
 
 export default function EditorialFooter() {
@@ -36,7 +41,11 @@ export default function EditorialFooter() {
           <ul className="editorial-social-links">
             {socialLinks.map(({ label, href, icon: Icon }) => (
               <li key={label}>
-                <a href={href} aria-label={label}>
+                <a
+                  href={href}
+                  aria-label={label}
+                  {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
                   <Icon aria-hidden="true" size={17} strokeWidth={1.6} />
                 </a>
               </li>

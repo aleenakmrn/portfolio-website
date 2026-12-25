@@ -1,17 +1,7 @@
-import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
 import EditorialReveal from '@/components/EditorialReveal';
-
-type Project = {
-  number: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  image: StaticImageData;
-  imageAlt: string;
-  tags: string[];
-  href: string;
-};
+import ProjectMedia from '@/components/editorial/ProjectMedia';
+import type { Project } from '@/lib/projects';
 
 export default function EditorialProjectCard({
   project,
@@ -22,14 +12,12 @@ export default function EditorialProjectCard({
 }) {
   return (
     <EditorialReveal className="editorial-project" delay={index * 0.08}>
-      <Link className="editorial-project-link" href={project.href}>
+      <Link className="editorial-project-link" href={`/case-studies/${project.slug}`}>
         <div className="editorial-project-image">
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            sizes="(max-width: 760px) 100vw, 50vw"
-            className="editorial-project-photo"
+          <ProjectMedia
+            image={project.cover}
+            alt={project.coverAlt}
+            objectPosition={project.coverPosition}
           />
         </div>
         <div className="editorial-project-copy">
@@ -39,7 +27,7 @@ export default function EditorialProjectCard({
           </div>
           <h3 className="editorial-display editorial-project-title">{project.title}</h3>
           <p className="editorial-project-subtitle">{project.subtitle}</p>
-          <p className="editorial-project-description">{project.description}</p>
+          <p className="editorial-project-description">{project.summary}</p>
           <ul className="editorial-project-tags" aria-label={`${project.title} disciplines`}>
             {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
           </ul>
