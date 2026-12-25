@@ -6,8 +6,22 @@ import EditorialNavbar from '@/components/EditorialNavbar';
 import EditorialReveal from '@/components/EditorialReveal';
 import SpotlightPanel from '@/components/editorial/SpotlightPanel';
 import CaseStudyProgress from '@/components/case-study/CaseStudyProgress';
+import CaseFigure from '@/components/case-study/visuals/CaseFigure';
+import ResearchMindMap from '@/components/case-study/visuals/ResearchMindMap';
+import ProcessFlow from '@/components/case-study/visuals/ProcessFlow';
+import BlankBreakdown from '@/components/case-study/visuals/BlankBreakdown';
+import OtterEscalation from '@/components/case-study/visuals/OtterEscalation';
+import HaldenModel from '@/components/case-study/visuals/HaldenModel';
+import KerbConfidence from '@/components/case-study/visuals/KerbConfidence';
 import { getCaseStudy } from '@/lib/caseStudies';
 import { getNextProject, getProject, projects } from '@/lib/projects';
+
+const solutionDiagrams: Record<string, ReactNode> = {
+  blank: <BlankBreakdown />,
+  'otter-wise': <OtterEscalation />,
+  halden: <HaldenModel />,
+  kerb: <KerbConfidence />,
+};
 
 export default function CaseStudyPage({
   slug,
@@ -120,6 +134,12 @@ export default function CaseStudyPage({
             {study.context.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            {study.context.quote && (
+              <blockquote className="case-pullquote">
+                <p>{study.context.quote.text}</p>
+                <cite>{study.context.quote.source}</cite>
+              </blockquote>
+            )}
           </div>
         </EditorialReveal>
       </section>
@@ -133,17 +153,23 @@ export default function CaseStudyPage({
             </h2>
             <p className="case-lede">{study.research.intro}</p>
           </div>
-
-          <div className="case-insights">
-            {study.research.insights.map((insight) => (
-              <article key={insight.title} className="case-insight">
-                <span className="case-marker">{insight.marker}</span>
-                <h3>{insight.title}</h3>
-                <p>{insight.body}</p>
-              </article>
-            ))}
-          </div>
         </EditorialReveal>
+
+        <EditorialReveal>
+          <CaseFigure number="02" caption={study.research.caption} tone="board">
+            <ResearchMindMap map={study.research.map} />
+          </CaseFigure>
+        </EditorialReveal>
+
+        <div className="case-insights case-insights-figured">
+          {study.research.insights.map((insight) => (
+            <article key={insight.title} className="case-insight">
+              <span className="case-marker">{insight.marker}</span>
+              <h3>{insight.title}</h3>
+              <p>{insight.body}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="case-process-band" aria-labelledby="case-process">
@@ -159,24 +185,9 @@ export default function CaseStudyPage({
           </EditorialReveal>
 
           <EditorialReveal>
-            <ol className="case-steps">
-              {study.process.steps.map((step, index) => (
-                <li key={step.title} className="case-step">
-                  <span className="case-step-num" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <div className="case-step-main">
-                    <h3>{step.title}</h3>
-                    <p>{step.body}</p>
-                  </div>
-                  <ul className="case-artifacts" aria-label={`${step.title} deliverables`}>
-                    {step.artifacts.map((artifact) => (
-                      <li key={artifact}>{artifact}</li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ol>
+            <CaseFigure number="03" caption={study.process.caption} tone="paper">
+              <ProcessFlow steps={study.process.steps} />
+            </CaseFigure>
           </EditorialReveal>
         </div>
       </section>
@@ -196,7 +207,7 @@ export default function CaseStudyPage({
           <figure className="case-figure">
             <div className="case-figure-stage">{solutionVisual}</div>
             <figcaption className="case-figure-caption">
-              <span>Fig. 02</span>
+              <span>Fig. 04</span>
               <span>{study.solution.figureCaption}</span>
             </figcaption>
           </figure>
@@ -213,6 +224,12 @@ export default function CaseStudyPage({
             </EditorialReveal>
           ))}
         </div>
+
+        <EditorialReveal>
+          <CaseFigure number="05" caption={study.solution.diagramCaption} tone="board">
+            {solutionDiagrams[slug]}
+          </CaseFigure>
+        </EditorialReveal>
       </section>
 
       <section className="case-outcome" aria-labelledby="case-outcome">
